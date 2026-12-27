@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BSWSizeWidthAndTrees.tree_derives_sound_and_refutation_unsat",
+    "BSWSizeWidthAndTrees.tree_and_dag_refutation_width_equivalence",
+    "BSWSizeWidthAndTrees.restrict_tree_preserves_derivation_and_shrinks_pivot",
+    "BSWSizeWidthAndTrees.bsw_lemma_3_2_width_stitching",
+    "BSWSizeWidthAndTrees.bsw_tree_width_compression_of_small_size",
+    "BSWSizeWidthAndTrees.bsw_tree_size_width_theorem",
+    "BSWSizeWidthAndTrees.restrict_dag_preserves_refutation_and_kills_satisfied_wide_clauses",
+    "BSWSizeWidthAndTrees.dag_greedy_high_degree_incidence_and_restriction_step",
+    "BSWSizeWidthAndTrees.structural_connected_odd_tseitin_expansion_to_width_and_tree_size",
+    "BSWSizeWidthAndTrees.k4_odd_tseitin_width_ge_4_and_tree_lower_bound",
+    "BSWSizeWidthAndTrees.petersen_cubic_expander_width_ge_5_and_tree_lower_bound",
+    "BSWSizeWidthAndTrees.k6_odd_tseitin_cut_expansion_8_and_tree_size_ge_8",
+    "BSWSizeWidthAndTrees.falsifier_disconnected_k3_disjoint_collapses_expansion_and_tree_bound",
+    "BSWSizeWidthAndTrees.falsifier_even_charge_k6_and_petersen_satisfiable_no_refutation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ]
+}

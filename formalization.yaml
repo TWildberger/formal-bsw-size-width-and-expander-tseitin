@@ -1,0 +1,161 @@
+version: v0.4
+project:
+  name: "Ben-Sasson-Wigderson Tree-Like Resolution Size-Width Tradeoff, Greedy DAG Restrictions, and Expander Tseitin Bounds"
+  description: >-
+    Zero-Mathlib, choice-free pure-Init Lean 4.36.0 formalization proving fourteen unconditional
+    theorems with 0 sorrys (outside Challenge.lean stubs), 0 Classical.choice, 0 native_decide,
+    and 0 Nat.sub ([propext, Quot.sound] only), verified across 7 independent Lean 4 kernels
+    (lean, leanchecker, leanchecker-paranoid, lean4lean, nanoda_bin, con-leche, con-ron):
+    subsuming tree-like Resolution soundness and constructive Tree<->DAG width equivalence,
+    subclause-forwarding literal restriction (restrictTree) with asymmetric root-pivot leaf
+    shrinkage, constructive Ben-Sasson-Wigderson (2001) Lemma 3.2 width stitching and Theorem 3.5
+    exponential tree-like size-width tradeoff (2^d <= treeLeaves T and sharpened 2^(d+1) <=
+    treeLeaves T), subclause-forwarding DAG restriction compiler (restrictDAG) and deduplicated
+    greedy high-degree pigeonhole restriction lemma, constructive choice-free propositional
+    completeness non-vacuity witnesses, and an O(|V|) structural connected odd-charge Tseitin
+    expansion-to-width-to-tree-size engine instantiated on K_4, the 3-regular Petersen cubic
+    expander Pet_10 (initWidth = 3, width >= 5, treeLeaves >= 8), and K_6 (initWidth = 5,
+    width >= 8, treeLeaves >= 16), plus disconnected K_3 uplus K_3 and even-charge falsifiers.
+  authors:
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+classification:
+  arxiv:
+  - cs.CC
+  - cs.LO
+  msc2020:
+  - '03F20'
+  - '68Q17'
+  - '68V20'
+sources:
+- title: "Short proofs are narrow - resolution made simple"
+  authors:
+  - Eli Ben-Sasson
+  - Avi Wigderson
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1145/375827.375835
+  location: "Journal of the ACM 48(2) (2001), 149-169, Lemma 3.2, Theorem 3.5, and Section 4"
+  note: >-
+    Establishes the width-stitching lemma, exponential tree-like Resolution size-width theorem,
+    greedy high-degree DAG width-reduction step, and expander Tseitin width/size lower bounds.
+- title: "On the complexity of derivation in propositional calculus"
+  authors:
+  - Grigori S. Tseitin
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1007/978-3-642-81955-1_28
+  location: "Studies in Constructive Mathematics and Mathematical Logic, Part II (1968), 115-125"
+  note: >-
+    Introduces graph parity contradictions (Tseitin formulas) for Resolution proof complexity.
+status:
+  scope: >-
+    Complete choice-free pure-Init Lean 4.36.0 proofs of all fourteen theorems declared in
+    comparator.json (0 sorrys in Solution.lean, 0 Classical.choice, 0 native_decide, 0 Nat.sub).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    - GPT-6.3 Astra
+    framework: Google Antigravity
+    tool_setup: >-
+      Under the direction of Tyler Wildberger, choice-free pure-Init Lean 4.36.0 proofs were
+      synthesized and verified across all 7 independent Lean 4 kernels (lean, leanchecker,
+      leanchecker-paranoid, lean4lean, nanoda_bin, con-leche, con-ron) alongside leanexport
+      NDJSON Type-AST parity and negative-mutation rejection checks.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed by Tyler Wildberger against Ben-Sasson & Wigderson (2001) and Tseitin (1968), with
+    compile-time Audit.lean verification ([propext, Quot.sound] only, 0 Nat.sub across all module
+    constants) and 7-kernel replay receipts.
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: BSWSizeWidthAndTrees
+  statements:
+  - source: "Subsuming tree-like Resolution soundness and refutation exactness"
+    lean: BSWSizeWidthAndTrees.tree_derives_sound_and_refutation_unsat
+    module: Solution
+    status: proved
+    note: "Proves universal semantic soundness of treeDerives and T.conclusion = [] on emptyClause."
+  - source: "Constructive Tree <-> DAG Resolution refutation width equivalence"
+    lean: BSWSizeWidthAndTrees.tree_and_dag_refutation_width_equivalence
+    module: Solution
+    status: proved
+    note: "Proves treeToLines preserves width and buildTreesFromLines extracts a tree of width <= dagWidth."
+  - source: "Subclause-forwarding literal restriction on ResTree and root-pivot shrinkage"
+    lean: BSWSizeWidthAndTrees.restrict_tree_preserves_derivation_and_shrinks_pivot
+    module: Solution
+    status: proved
+    note: "Proves restrictTree preserves treeDerives without increasing leaves or width and splits leaves at root pivot."
+  - source: "Ben-Sasson & Wigderson (2001) Lemma 3.2 constructive width stitching"
+    lean: BSWSizeWidthAndTrees.bsw_lemma_3_2_width_stitching
+    module: Solution
+    status: proved
+    note: "Proves stitchRefutations builds a refutation of width <= max(initWidth F, treeWidth tSmall + 1, treeWidth tLarge)."
+  - source: "Constructive BSW width compression of small-size tree refutations"
+    lean: BSWSizeWidthAndTrees.bsw_tree_width_compression_of_small_size
+    module: Solution
+    status: proved
+    note: "Proves treeLeaves T < 2^(m+1) compresses to width < w0 + (m+1), and < 2^(m+2) to <= w0 + m when w0 >= 1."
+  - source: "Ben-Sasson & Wigderson (2001) Theorem 3.5 tree-like Resolution size-width theorem"
+    lean: BSWSizeWidthAndTrees.bsw_tree_size_width_theorem
+    module: Solution
+    status: proved
+    note: "Proves 2^d <= treeLeaves T (and 2^(d+1) <= treeLeaves T when initWidth >= 1, d >= 1) without Nat.sub."
+  - source: "Subclause-forwarding DAG literal restriction compiler and satisfied wide-clause elimination"
+    lean: BSWSizeWidthAndTrees.restrict_dag_preserves_refutation_and_kills_satisfied_wide_clauses
+    module: Solution
+    status: proved
+    note: "Proves restrictDAG preserves validRefutation, nonincreasing width/length, and removes hit wide clauses."
+  - source: "Ben-Sasson & Wigderson (2001) greedy high-degree literal incidence and restriction step"
+    lean: BSWSizeWidthAndTrees.dag_greedy_high_degree_incidence_and_restriction_step
+    module: Solution
+    status: proved
+    note: "Proves deduplicated pigeonhole inequality wideCount * minW <= 2 * nVars * killed."
+  - source: "Master structural connected odd-charge Tseitin expansion-to-width and tree-size theorem"
+    lean: BSWSizeWidthAndTrees.structural_connected_odd_tseitin_expansion_to_width_and_tree_size
+    module: Solution
+    status: proved
+    note: "Proves non-vacuity (existence of valid DAG/tree refutations), mu(bot) = |V|, minBdry <= width, and 2^d <= treeLeaves."
+  - source: "Odd-charge K_4 width >= 4 and tree-Resolution lower bound >= 4"
+    lean: BSWSizeWidthAndTrees.k4_odd_tseitin_width_ge_4_and_tree_lower_bound
+    module: Solution
+    status: proved
+    note: "Certifies existence of refutations plus width >= 4 and treeLeaves >= 4 on K_4."
+  - source: "3-regular Petersen cubic expander Pet_10 width >= 5 and tree-Resolution lower bound >= 8"
+    lean: BSWSizeWidthAndTrees.petersen_cubic_expander_width_ge_5_and_tree_lower_bound
+    module: Solution
+    status: proved
+    note: "Certifies existence of refutations plus cut >= 5 on (2, 4], width >= 5 > initWidth = 3, and treeLeaves >= 8."
+  - source: "Odd-charge K_6 cut expansion >= 8, width >= 8, and tree-Resolution lower bound >= 16"
+    lean: BSWSizeWidthAndTrees.k6_odd_tseitin_cut_expansion_8_and_tree_size_ge_8
+    module: Solution
+    status: proved
+    note: "Certifies existence of refutations plus cut >= 8 on (2, 4], width >= 8 > initWidth = 5, and treeLeaves >= 16."
+  - source: "Boundary falsifier: disconnected K_3 uplus K_3 collapses expansion and refutes in width 2"
+    lean: BSWSizeWidthAndTrees.falsifier_disconnected_k3_disjoint_collapses_expansion_and_tree_bound
+    module: Solution
+    status: proved
+    note: "Exhibits a 6-leaf width-2 tree refutation on 6-vertex odd-charge K_3 uplus K_3."
+  - source: "Boundary falsifier: even-charge K_6 and Petersen_10 are satisfiable and unrefutable"
+    lean: BSWSizeWidthAndTrees.falsifier_even_charge_k6_and_petersen_satisfiable_no_refutation
+    module: Solution
+    status: proved
+    note: "Proves treeDerives F T emptyClause = false for all T on even-charge K_6 and Petersen_10."
+acknowledgements: >-
+  Lean 4, Comparator, Eli Ben-Sasson, Avi Wigderson, and Grigori S. Tseitin.

@@ -29,6 +29,9 @@ public import Init.Data.Nat.Lemmas
 public import Init.Data.Nat.MinMax
 public import Init.Data.List.Lemmas
 public import Init.Data.Repr
+public import Init.Data.Nat.Bitwise.Basic
+public import Init.Data.Nat.Gcd
+public import Init.Data.String.Basic
 
 @[expose] public section
 
@@ -643,15 +646,22 @@ def k4EndpointA : Nat → Nat
 def k4EndpointB : Nat → Nat
   | 0 => 1 | 1 => 2 | 2 => 3 | 3 => 2 | 4 => 3 | 5 => 3 | _ => 0
 
+def elimLtZeroB {P : Nat → Prop} (e : Nat) (h : e < 0) : P e :=
+  False.elim (Nat.not_lt_zero e h)
+
+def elimLtSuccB {P : Nat → Prop} {k : Nat}
+    (hRest : ∀ m, m < k → P m) (hTop : P k) : ∀ e, e < k + 1 → P e :=
+  fun e he =>
+    Or.elim (Nat.eq_or_lt_of_le (Nat.le_of_lt_succ he))
+      (fun hEq => Eq.ndrec hTop (Eq.symm hEq))
+      (fun hLt => hRest e hLt)
+
 def k4Graph : IndexedGraph where
   numVerts := 4
   numEdges := 6
   endpointA := k4EndpointA
   endpointB := k4EndpointB
-  endpointsValid := fun e he => by
-    match e with
-    | 0 | 1 | 2 | 3 | 4 | 5 => decide
-    | n + 6 => exact False.elim (Nat.not_lt_zero n (Nat.lt_of_add_lt_add_right he))
+  endpointsValid := (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB elimLtZeroB (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩))
 
 def oddZeroCharge : Nat → Bool
   | 0 => true
@@ -684,10 +694,7 @@ def petersenGraph : IndexedGraph where
   numEdges := 15
   endpointA := petersenEndpointA
   endpointB := petersenEndpointB
-  endpointsValid := fun e he => by
-    match e with
-    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 => decide
-    | n + 15 => exact False.elim (Nat.not_lt_zero n (Nat.lt_of_add_lt_add_right he))
+  endpointsValid := (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB elimLtZeroB (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩))
 
 def petersenComplementEdges : Nat → List Nat
   | 1 => [0]
@@ -734,10 +741,7 @@ def k6Graph : IndexedGraph where
   numEdges := 15
   endpointA := k6EndpointA
   endpointB := k6EndpointB
-  endpointsValid := fun e he => by
-    match e with
-    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 => decide
-    | n + 15 => exact False.elim (Nat.not_lt_zero n (Nat.lt_of_add_lt_add_right he))
+  endpointsValid := (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB elimLtZeroB (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩))
 
 def k6ComplementEdges : Nat → List Nat
   | 1 => [0]
@@ -770,10 +774,7 @@ def k3DisjointGraph : IndexedGraph where
   numEdges := 6
   endpointA := k3DisjointEndpointA
   endpointB := k3DisjointEndpointB
-  endpointsValid := fun e he => by
-    match e with
-    | 0 | 1 | 2 | 3 | 4 | 5 => decide
-    | n + 6 => exact False.elim (Nat.not_lt_zero n (Nat.lt_of_add_lt_add_right he))
+  endpointsValid := (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB (elimLtSuccB elimLtZeroB (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩)) (⟨Nat.le_of_ble_eq_true rfl, Nat.le_of_ble_eq_true rfl⟩))
 
 def k3FirstComponent : Nat → Bool
   | 0 => true | 1 => true | 2 => true | _ => false
